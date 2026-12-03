@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f1">
+  <meta name="description" content="Découvrez les slimes Bougies et Slimes Vibes, leurs catégories et leurs prix.">
+  <title>Bougies et Slimes Vibes — La collection</title>
+  <style>
+    :root {
+      --ink: #25372f;
+      --muted: #6b716b;
+      --cream: #f7f6f1;
+      --paper: #fffefa;
+      --line: #e4e5dc;
+      --shadow: 0 16px 42px rgba(37, 55, 47, .09);
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; min-width: 320px; }
+    button, a { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #a7834e; outline-offset: 3px; }
+
+    .site-header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      background: rgba(247, 246, 241, .96);
+      border-bottom: 1px solid rgba(228, 229, 220, .9);
+      backdrop-filter: blur(12px);
+    }
+    .nav {
+      width: min(1160px, calc(100% - 40px));
+      min-height: 76px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      place-items: center;
+      border: 1px solid #65766a;
+      border-radius: 4px;
+      background: transparent;
+      color: #526b5b;
+      font-family: Georgia, serif;
+      font-size: .68rem;
+      letter-spacing: -.04em;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    .section { width: min(1160px, calc(100% - 40px)); margin: auto; padding: 55px 0 75px; }
+    .section-heading { margin-bottom: 22px; }
+    .section-heading h1 { margin: 0; font-family: Georgia, serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; letter-spacing: -.04em; }
+    .section-subtitle { margin: 9px 0 0; color: var(--muted); line-height: 1.6; }
+    .contact-banner { margin: 22px 0 0; color: var(--ink); font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 700; line-height: 1.25; }
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin: 27px 0 25px; }
+    .filter {
+      padding: 9px 15px;
+      border: 1px solid #e9e1e4;
+      border-radius: 3px;
+      background: transparent;
+      color: #685e70;
+      cursor: pointer;
+      font-size: .86rem;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .filter:hover, .filter[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: white; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 21px; }
+    .product-card {
+      display: flex;
+      min-height: 145px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 17px;
+      border: 1px solid rgba(228, 229, 220, .9);
+      border-radius: 5px;
+      background: var(--paper);
+      box-shadow: 0 6px 22px rgba(74, 51, 79, .04);
+    }
+    .product-tag { padding: 5px 8px; border-radius: 3px; background: #edf0e9; color: #526b5b; font-size: .7rem; font-weight: 700; }
+    .product-name { margin: 0; font-family: Georgia, serif; font-size: 1.08rem; font-weight: 600; line-height: 1.35; }
+    .product-details { display: grid; gap: 5px; margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.45; }
+    .product-details strong { color: #4b5c50; font-size: .76rem; font-weight: 700; }
+    .price { font-weight: 800; }
+    .filter { border-radius: 3px; }
+
+    @media (max-width: 900px) {
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .nav { width: calc(100% - 28px); min-height: 66px; gap: 10px; }
+      .brand { gap: 7px; font-size: .88rem; }
+      .brand > span:last-child { max-width: 175px; white-space: normal; line-height: 1.15; }
+      .brand-mark { width: 34px; height: 34px; font-size: 1.1rem; }
+      .section { width: calc(100% - 32px); padding: 40px 0 56px; }
+      .product-grid { gap: 12px; }
+      .product-name { font-size: 1rem; }
+      .product-tag { padding: 4px 6px; font-size: .57rem; }
+      .product-card { min-height: 130px; padding: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Navigation principale">
+      <a class="brand" href="#" aria-label="Bougies et Slimes Vibes, accueil"><span class="brand-mark">BSV</span><span>Bougies et Slimes Vibes</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section" id="boutique" aria-labelledby="shop-title">
+      <div class="section-heading">
+        <div>
+          <h1 id="shop-title">Slimes et prix</h1>
+          <p class="section-subtitle">Chaque slime, sa catégorie, sa texture, son parfum et son prix.</p>
+          <p class="contact-banner">Contactez-moi au 0766115665</p>
+        </div>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrer les slimes">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">Tout afficher</button>
+        <button class="filter" type="button" data-filter="Épais et brillant" aria-pressed="false">Épais et brillant</button>
+        <button class="filter" type="button" data-filter="Cloud" aria-pressed="false">Cloud</button>
+        <button class="filter" type="button" data-filter="Glaçage" aria-pressed="false">Glaçage</button>
+        <button class="filter" type="button" data-filter="Transparent" aria-pressed="false">Transparent</button>
+        <button class="filter" type="button" data-filter="Gelée" aria-pressed="false">Gelée</button>
+        <button class="filter" type="button" data-filter="Cube" aria-pressed="false">Cube</button>
+        <button class="filter" type="button" data-filter="Icee" aria-pressed="false">Icee</button>
+        <button class="filter" type="button" data-filter="Duo" aria-pressed="false">Duo</button>
+        <button class="filter" type="button" data-filter="Diamant" aria-pressed="false">Diamant</button>
+        <button class="filter" type="button" data-filter="Glaçons" aria-pressed="false">Glaçons</button>
+        <button class="filter" type="button" data-filter="Floam" aria-pressed="false">Floam</button>
+        <button class="filter" type="button" data-filter="Lueur" aria-pressed="false">Lueur</button>
+        <button class="filter" type="button" data-filter="Crème Cloud" aria-pressed="false">Crème Cloud</button>
+      </div>
+      <div class="product-grid" id="product-grid">
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const products = {
+      churro: { name: "Crème au churro", texture: "Base épaisse", scent: "Cinnamon roll", price: 795, category: "Épais et brillant" },
+      boba: { name: "Boba au melon", texture: "Épais et brillant", scent: "Melon", price: 795, category: "Épais et brillant" },
+      anneaux: { name: "Lait aux anneaux fruités", texture: "Épais et brillant", scent: "Parfum fruité au hasard", price: 895, category: "Épais et brillant" },
+      aloha: { name: "Nuage caribéen", texture: "Cloud", scent: "Forêt tropicale", price: 1295, category: "Cloud" },
+      axolotl: { name: "Nuage d'axolotl", texture: "Cloud", scent: "Smoothie", price: 1295, category: "Cloud" },
+      star: { name: "La star", texture: "Cloud", scent: "Pomme verte", price: 1295, category: "Cloud" },
+      beurreFraise: { name: "Crème à la fraise", texture: "Crème au beurre", scent: "Fraise", price: 1095, category: "Glaçage" },
+      ultraviolet: { name: "Ultraviolet", texture: "Slime transparent", scent: "Sans parfum", price: 795, category: "Transparent" },
+      malediction: { name: "Malédiction du vampire", texture: "Transparent", scent: "Sans parfum", price: 795, category: "Transparent" },
+      geleeMelon: { name: "Gelée de melon miel", texture: "Gelée", scent: "Melon", price: 795, category: "Gelée" },
+      kiwi: { name: "Cubes de kiwi", texture: "Cube de gelée", scent: "Fruits tropicaux", price: 895, category: "Cube" },
+      lavande: { name: "Brume de lavande", texture: "Icee", scent: "Lavande", price: 795, category: "Icee" },
+      sourPatch: { name: "Sour Patch Kids Icee", texture: "Icee", scent: "Bonbon bleu", price: 795, category: "Icee" },
+      glacageFraise: { name: "Fraise glacée", texture: "Icee", scent: "Fraise", price: 795, category: "Icee" },
+      galaxy: { name: "Gelée galaxie", texture: "Gelée", scent: "Fruits tropicaux", price: 795, category: "Gelée" },
+      rizMango: { name: "Duo Mango Sticky Rice", texture: "Cube de gelée et perle de granité (duo)", scent: "Mangue / beurre doux", price: 1295, category: "Duo" },
+      aurore: { name: "Aurore boréale diamant", texture: "Diamant", scent: "Sans parfum", price: 1295, category: "Diamant" },
+      requin: { name: "Bonbon requin", texture: "Gelée / Glaçage", scent: "Smoothie", price: 995, category: "Duo" },
+      ananas: { name: "Milkshake à l'ananas", texture: "Glaçage", scent: "Ananas", price: 1095, category: "Glaçage" },
+      mer: { name: "Ecume de mer", texture: "Icee", scent: "Melon", price: 795, category: "Icee" },
+      peche: { name: "Boisson à la pêche", texture: "Glaçons", scent: "Pêche", price: 795, category: "Glaçons" },
+      floam: { name: "Croquant sucré", texture: "Floam", scent: "Barbe à papa", price: 795, category: "Floam" },
+      lueur: { name: "Lueur féerique", texture: "Lueur", scent: "Grenade et Poire", price: 895, category: "Lueur" },
+      miel: { name: "Toast au beurre et au miel", texture: "Glaçage / Transparent", scent: "Noix et miel", price: 895, category: "Glaçage" },
+      pasteque: { name: "Bonbons cubiques à la pastèque", texture: "Cube de gelée", scent: "Pastèque", price: 895, category: "Cube" },
+      citrouille: { name: "Crème fouettée à la citrouille", texture: "Glaçage", scent: "Spiced pumpkin", price: 1095, category: "Glaçage" },
+      barbe: { name: "Glace à la barbe à papa", texture: "Crème Cloud", scent: "Barbe à papa", price: 995, category: "Crème Cloud" }
+    };
+    const productIds = Object.keys(products);
+    const productGrid = document.getElementById("product-grid");
+
+    function formatPrice(value) {
+      return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(value / 100);
+    }
+
+    function renderProducts() {
+      productGrid.innerHTML = productIds.map((id) => {
+        const product = products[id];
+        return '<article class="product-card" data-category="' + product.category + '">' +
+          '<span class="product-tag">' + product.category + '</span>' +
+          '<h2 class="product-name">' + product.name + '</h2>' +
+          '<p class="product-details"><span><strong>Texture :</strong> ' + product.texture +
+          '</span><span><strong>Parfum :</strong> ' + product.scent + '</span></p>' +
+          '<span class="price">' + formatPrice(product.price) + '</span></article>';
+      }).join("");
+    }
+
+    document.querySelectorAll(".filter").forEach((button) => {
+      button.addEventListener("click", () => {
+        const category = button.dataset.filter;
+        document.querySelectorAll(".filter").forEach((filter) => {
+          filter.setAttribute("aria-pressed", String(filter === button));
+        });
+        document.querySelectorAll(".product-card").forEach((card) => {
+          card.hidden = category !== "all" && card.dataset.category !== category;
+        });
+      });
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>
