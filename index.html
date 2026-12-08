@@ -99,6 +99,7 @@
       background: var(--paper);
       box-shadow: 0 6px 22px rgba(74, 51, 79, .04);
     }
+    .product-image { display: block; width: 100%; aspect-ratio: 1; border-radius: 4px; background: #111; object-fit: cover; }
     .product-card[hidden] { display: none; }
     .product-tag { padding: 5px 8px; border-radius: 3px; background: #edf0e9; color: #526b5b; font-size: .7rem; font-weight: 700; }
     .product-name { margin: 0; font-family: Georgia, serif; font-size: 1.08rem; font-weight: 600; line-height: 1.35; }
@@ -165,34 +166,34 @@
 
   <script>
     const products = {
-      churro: { name: "Crème au churro", texture: "Base épaisse", scent: "Cinnamon roll", price: 795, category: "Épais et brillant" },
-      boba: { name: "Boba au melon", texture: "Épais et brillant", scent: "Melon", price: 795, category: "Épais et brillant" },
-      anneaux: { name: "Lait aux anneaux fruités", texture: "Épais et brillant", scent: "Parfum fruité au hasard", price: 895, category: "Épais et brillant" },
-      aloha: { name: "Nuage caribéen", texture: "Cloud", scent: "Forêt tropicale", price: 1295, category: "Cloud" },
-      axolotl: { name: "Nuage d'axolotl", texture: "Cloud", scent: "Smoothie", price: 1295, category: "Cloud" },
-      star: { name: "La star", texture: "Cloud", scent: "Pomme verte", price: 1295, category: "Cloud" },
-      beurreFraise: { name: "Crème à la fraise", texture: "Crème au beurre", scent: "Fraise", price: 1095, category: "Glaçage" },
-      ultraviolet: { name: "Ultraviolet", texture: "Slime transparent", scent: "Sans parfum", price: 795, category: "Transparent" },
-      malediction: { name: "Malédiction du vampire", texture: "Transparent", scent: "Sans parfum", price: 795, category: "Transparent" },
-      geleeMelon: { name: "Gelée de melon miel", texture: "Gelée", scent: "Melon", price: 795, category: "Gelée" },
-      kiwi: { name: "Cubes de kiwi", texture: "Cube de gelée", scent: "Fruits tropicaux", price: 895, category: "Cube" },
-      lavande: { name: "Brume de lavande", texture: "Icee", scent: "Lavande", price: 795, category: "Icee" },
-      sourPatch: { name: "Sour Patch Kids Icee", texture: "Icee", scent: "Bonbon bleu", price: 795, category: "Icee" },
-      glacageFraise: { name: "Fraise glacée", texture: "Icee", scent: "Fraise", price: 795, category: "Icee" },
-      galaxy: { name: "Gelée galaxie", texture: "Gelée", scent: "Fruits tropicaux", price: 795, category: "Gelée" },
-      rizMango: { name: "Duo Mango Sticky Rice", texture: "Cube de gelée et perle de granité (duo)", scent: "Mangue / beurre doux", price: 1295, category: "Duo" },
-      aurore: { name: "Aurore boréale diamant", texture: "Diamant", scent: "Sans parfum", price: 1295, category: "Diamant" },
-      requin: { name: "Bonbon requin", texture: "Gelée / Glaçage", scent: "Smoothie", price: 995, category: "Duo" },
+      churro: { name: "Crème au churro", texture: "Base épaisse", scent: "Cinnamon roll", price: 525, category: "Épais et brillant", image: "creme-au-churro.png" },
+      boba: { name: "Boba au melon", texture: "Épais et brillant", scent: "Melon", price: 530, category: "Épais et brillant", image: "boba-au-melon.png" },
+      anneaux: { name: "Lait aux anneaux fruités", texture: "Épais et brillant", scent: "Parfum fruité au hasard (prochain Fruits Rouges)", price: 565, category: "Épais et brillant", image: "lait-aux-anneaux-fruites.png" },
+      aloha: { name: "Nuage caribéen", texture: "Cloud", scent: "Forêt tropicale", price: 1215, category: "Cloud", image: "nuage-caribeen.png" },
+      axolotl: { name: "Nuage d'axolotl", texture: "Cloud", scent: "Smoothie", price: 1240, category: "Cloud", image: "nuage-axolotl.png" },
+      star: { name: "La star", texture: "Cloud", scent: "Pomme verte", price: 1315, category: "Cloud", image: "la-star.png" },
+      beurreFraise: { name: "Crème à la fraise", texture: "Crème au beurre", scent: "Fraise", price: 1055, category: "Glaçage", image: "creme-a-la-fraise.png" },
+      ultraviolet: { name: "Ultraviolet", texture: "Slime transparent", scent: "Sans parfum", price: 330, category: "Transparent", image: "ultraviolet.png" },
+      malediction: { name: "Malédiction sanguine", texture: "Transparent", scent: "Sans parfum", price: 410, category: "Transparent" },
+      geleeMelon: { name: "Gelée de melon miel", texture: "Gelée", scent: "Melon", price: 535, category: "Gelée" },
+      kiwi: { name: "Cubes de kiwi", texture: "Cube de gelée", scent: "Fruits tropicaux", price: 515, category: "Cube" },
+      lavande: { name: "Brume de lavande", texture: "Icee", scent: "Lavande", price: 725, category: "Icee" },
+      sourPatch: { name: "Sour Patch Kids Icee", texture: "Icee", scent: "Bonbon bleu", price: 725, category: "Icee" },
+      glacageFraise: { name: "Fraise glacée", texture: "Icee", scent: "Fraise", price: 725, category: "Icee" },
+      galaxy: { name: "Gelée galaxie", texture: "Gelée", scent: "Pureté tropicale", price: 535, category: "Gelée" },
+      rizMango: { name: "Duo Mango Sticky Rice", texture: "Cube de gelée et perle de granité (duo)", scent: "Mangue / beurre doux", price: 1290, category: "Duo" },
+      aurore: { name: "Aurore boréale", texture: "Diamant", scent: "Sans parfum", price: 1385, category: "Diamant" },
+      requin: { name: "Bonbon requin", texture: "Gelée / Glaçage", scent: "Smoothie", price: 1110, category: "Duo" },
       ananas: { name: "Milkshake à l'ananas", texture: "Glaçage", scent: "Ananas", price: 1095, category: "Glaçage" },
-      mer: { name: "Ecume de mer", texture: "Icee", scent: "Lilas", price: 795, category: "Icee" },
-      peche: { name: "Boisson à la pêche", texture: "Glaçons", scent: "Pêche", price: 795, category: "Glaçons" },
-      floam: { name: "Croquant sucré", texture: "Floam", scent: "Barbe à papa", price: 795, category: "Floam" },
-      lueur: { name: "Lueur féerique", texture: "Lueur", scent: "Grenade et Poire", price: 895, category: "Lueur" },
-      miel: { name: "Toast au beurre et au miel", texture: "Glaçage / Transparent", scent: "Noix et miel", price: 895, category: "Glaçage" },
-      pasteque: { name: "Bonbons cubiques à la pastèque", texture: "Cube de gelée", scent: "Pastèque", price: 895, category: "Cube" },
-      citrouille: { name: "Crème fouettée à la citrouille", texture: "Glaçage", scent: "Parfum d'Halloween au hasard (prochain Bonbon bleu)", price: 1095, category: "Glaçage" },
-      barbe: { name: "Glace à la barbe à papa", texture: "Crème Cloud", scent: "Barbe à papa", price: 995, category: "Crème Cloud" },
-      froid: { name: "Froid du pôle Nord", texture: "Icee", scent: "Mûre et myrtille", price: 795, category: "Icee" }
+      mer: { name: "Ecume de mer", texture: "Icee", scent: "Lilas", price: 725, category: "Icee" },
+      peche: { name: "Boisson à la pêche", texture: "Glaçons", scent: "Pêche", price: 535, category: "Glaçons" },
+      floam: { name: "Croquant sucré", texture: "Floam", scent: "Barbe à papa", price: 610, category: "Floam" },
+      lueur: { name: "Lueur féerique", texture: "Lueur", scent: "Grenade et Poire", price: 1495, category: "Lueur" },
+      miel: { name: "Toast au beurre et au miel", texture: "Glaçage / Transparent", scent: "Noix et miel", price: 915, category: "Glaçage" },
+      pasteque: { name: "Bonbons cubiques à la pastèque", texture: "Cube de gelée", scent: "Pastèque", price: 515, category: "Cube" },
+      citrouille: { name: "Crème fouettée à la citrouille", texture: "Glaçage", scent: "Parfum d'Halloween au hasard (prochain Bonbon bleu)", price: 1115, category: "Glaçage" },
+      barbe: { name: "Glace à la barbe à papa", texture: "Crème Cloud", scent: "Barbe à papa", price: 1000, category: "Crème Cloud" },
+      froid: { name: "Froid du pôle Nord", texture: "Icee", scent: "Mûre et myrtille", price: 725, category: "Icee" }
     };
     const productIds = Object.keys(products);
     const productGrid = document.getElementById("product-grid");
@@ -205,6 +206,7 @@
       productGrid.innerHTML = productIds.map((id) => {
         const product = products[id];
         return '<article class="product-card" data-category="' + product.category + '">' +
+          (product.image ? '<img class="product-image" src="' + product.image + '" alt="Photo de ' + product.name + '">' : '') +
           '<span class="product-tag">' + product.category + '</span>' +
           '<h2 class="product-name">' + product.name + '</h2>' +
           '<p class="product-details"><span><strong>Texture :</strong> ' + product.texture +
